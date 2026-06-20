@@ -4,18 +4,20 @@ namespace BellezaPro.Domain.Entities
 {
     public class Unidade : BaseEntity
     {
+        public Unidade(){}
+
         public Unidade(int salaoId, string nome)
         {
             SalaoId = salaoId;
             Nome = nome;
         }
 
-        public int SalaoId { get; private set; }
-        public string Nome { get; private set; }
-        public int EnderecoId { get; private set; }
+        public int SalaoId { get;  set; }
+        public string Nome { get;  set; }
+        public int EnderecoId { get; set; }
 
-        public Salao Salao { get; private set; }
-        public Endereco Endereco { get; private set; }
+        public Salao Salao { get; set; } = new Salao();
+        public Endereco Endereco { get; set; } = new Endereco();
 
         public void SetSalaoId(int salaoId)
             => SalaoId = salaoId;

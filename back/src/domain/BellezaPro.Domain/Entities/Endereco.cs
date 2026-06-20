@@ -17,25 +17,25 @@ namespace BellezaPro.Domain.Entities
             Cep = cep;
         }
 
-        public string Logradouro { get; private set; }
-        public string? Numero { get; private set; }
-        public string? Complemento { get; private set; }
-        public string Bairro { get; private set; }
-        public string Cidade { get; private set; }
-        public string UF { get; private set; }        
-        public string Cep { get; private set; }        
+        public string Logradouro { get; set; }
+        public string? Numero { get; set; }
+        public string? Complemento { get; set; }
+        public string Bairro { get; set; }
+        public string Cidade { get; set; }
+        public string UF { get; set; }        
+        public string Cep { get; set; }        
 
         public void SetLogradouro(string logradouro)
         {
             Logradouro = logradouro;
         }
 
-        public void SetNumero(string numero)
+        public void SetNumero(string? numero)
         {
             Numero = numero;
         }
 
-        public void SetComplemento(string complemento)
+        public void SetComplemento(string? complemento)
         {
             Complemento = complemento;
         }

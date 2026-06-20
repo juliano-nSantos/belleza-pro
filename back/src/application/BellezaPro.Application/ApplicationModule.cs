@@ -9,6 +9,7 @@ namespace BellezaPro.Application
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
             services.AddScoped<ISalaoApplicationService, SalaoApplicationService>();
+            services.AddScoped<IUnidadeApplicationService, UnidadeApplicationService>();
 
             return services;
         }

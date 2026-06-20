@@ -22,8 +22,8 @@ namespace BellezaPro.Infrastructure.Data.Repositories
                 "PRC_SALVAR_SALAO",
                 command =>
                 {
-                    command.Parameters.Add("@NOME", SqlDbType.VarChar).Value = salao.Nome;
-                    command.Parameters.Add("@NOME_FANTASIA", SqlDbType.VarChar).Value = salao.NomeFantasia;
+                    command.Parameters.Add("NOME", SqlDbType.VarChar).Value = salao.Nome;
+                    command.Parameters.Add("NOME_FANTASIA", SqlDbType.VarChar).Value = salao.NomeFantasia;
                     command.Parameters.Add("CNPJ", SqlDbType.VarChar).Value = salao.Cnpj;
                     command.Parameters.Add("EMAIL", SqlDbType.VarChar).Value = salao.Email;
                     command.Parameters.Add("TELEFONE", SqlDbType.VarChar).Value = salao.Telefone;
@@ -31,31 +31,7 @@ namespace BellezaPro.Infrastructure.Data.Repositories
                     command.Parameters.Add("CRIADO_EM", SqlDbType.DateTime).Value = salao.CriadoEm;
                 });
 
-            return result > 0;
-
-            //int result = 0;
-            ////var _database = GetDataBase();
-
-            //CreateInputParameters("NOME", DbType.String, salao.Nome);
-            //CreateInputParameters("NOME_FANTASIA", DbType.String, salao.NomeFantasia);
-            //CreateInputParameters("CNPJ", DbType.String, salao.Cnpj);
-            //CreateInputParameters("EMAIL", DbType.String, salao.Email);
-            //CreateInputParameters("TELEFONE", DbType.String, salao.Telefone);
-            //CreateInputParameters("ATIVO", DbType.Boolean, salao.Ativo);
-            //CreateInputParameters("CRIADO_EM", DbType.DateTime, salao.CriadoEm);
-
-            //_database.BeginTran();
-
-            //result = await _database.ExecuteNoQueryAsync(CommandType.StoredProcedure, "PRC_SALVAR_SALAO", Parameters);
-
-            //if(result <= 0)
-            //{
-            //    //_database.RollbackTran();
-            //    return false;
-            //}
-
-            //_database.CommitTran();
-            //return true;
+            return result > 0;            
         }
 
         public async Task<bool> DeleteAsync(int id)
