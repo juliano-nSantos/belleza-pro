@@ -85,6 +85,28 @@ namespace BellezaPro.Infrastructure.Data.ConfigSqlData
             return result;
         }
 
+        public async Task<T?> ExecuteSingleAsync<T>(CommandType type, string text, Func<SqlDataReader, T> map, Action<SqlCommand>? parameters = null, int timeout = _dafaultTimeout)
+        {          
+            await using var connection = CreateConnection();
+            await connection.OpenAsync();
+
+            await using var command = connection.CreateCommand();
+            command.CommandType = type;
+            command.CommandText = text;
+            command.CommandTimeout = timeout;
+
+            parameters?.Invoke(command);
+
+            await using var reader = await command.ExecuteReaderAsync();
+
+            if (await reader.ReadAsync())
+            {
+                return map(reader);
+            }
+
+            return default(T);
+        }
+
         #endregion
 
         #region Transaction

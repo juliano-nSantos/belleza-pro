@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { RouterLink, RouterOutlet } from "@angular/router";
+import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 import { SpinnerComponent } from "../../../shared/spinner/spinner.component";
 import { NgClass } from "../../../../../node_modules/@angular/common";
 
@@ -8,7 +8,7 @@ import { NgClass } from "../../../../../node_modules/@angular/common";
   selector: 'app-main-layout',
   templateUrl: './main-layout.component.html',
   styleUrls: ['./main-layout.component.css'],
-  imports: [RouterLink, RouterOutlet, SpinnerComponent, NgClass] 
+  imports: [RouterLink, RouterOutlet, SpinnerComponent, NgClass, RouterLinkActive] 
 })
 export class MainLayoutComponent implements OnInit {
 

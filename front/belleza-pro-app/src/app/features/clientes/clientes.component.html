@@ -1,0 +1,136 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">Clientes</h4>
+    <button class="btn btn-primary" data-bs-toggle="modal" (click)="abrirModal()">
+      <i class="bi bi-plus-circle"></i>
+      Novo Cliente
+    </button>
+  </div>
+  <div class="card shadow-sm">
+    <div class="card-body table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Nome Salão</th>
+            <th>Status</th>
+            <th class="text-end">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let cliente of clientes">
+            <td>{{ cliente.nome }}</td>
+            <td>{{ cliente.email }}</td>
+            <td>{{ cliente.nomeSalao }}</td>
+            <td>
+              <span
+                class="badge"
+                [ngClass]="cliente.ativo === true ? 'bg-success' : 'bg-secondary'"
+              >
+                {{ cliente.ativo === true ? 'Ativo' : 'Inativo' }}
+              </span>
+            </td>
+            <td class="text-end">
+              <button
+                class="btn btn-sm btn-warning me-2"
+                data-bs-toggle="modal"
+                (click)="editar(cliente.id)"
+              >
+                <i class="bi bi-pencil-square"></i>
+                Editar
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="excluir(cliente.id)">
+                <i class="bi bi-trash"></i>
+                Excluir
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="clienteModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form [formGroup]="clienteForm" (ngSubmit)="salvar()">
+        <div class="modal-header">
+          <h5 class="modal-title">{{ editando ? 'Editar Cliente' : 'Novo Cliente' }}</h5>
+          <button type="button" class="btn-close" (click)="resetForm()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="nome" formControlName="nome" placeholder="Nome">
+                <label for="nome">Nome</label>  
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="celular" formControlName="celular" [mask]="Masks.CELULAR" placeholder="Celular">
+                <label for="celular">Celular</label>
+              </div>
+            </div>
+          </div>         
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="email" formControlName="email" placeholder="Email">
+                <label for="email">Email</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="cpf" formControlName="cpf" [mask]="Masks.CPF" placeholder="CPF">
+                <label for="cpf">CPF</label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-floating mb-3">
+                <input type="date" class="form-control" id="dataNascimento" formControlName="dataNascimento" placeholder="Data de Nascimento">
+                <label for="dataNascimento">Data de Nascimento</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating mb-3">
+                <select class="form-select" id="salaoId" formControlName="salaoId">
+                  <option value="">Selecione um Salão</option>
+                  <option *ngFor="let salao of saloes" [value]="salao.id">{{salao.nomeFantasia}}</option>
+                </select>
+                <label for="salaoId">Nome do Salão</label>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-floating mb-3">
+                <input type="observacao" class="form-control" id="observacao" formControlName="observacao" placeholder="Observação">
+                <label for="observacao">Observação</label>
+              </div>
+            </div>
+            <div class="col-md-6" *ngIf="editando">
+              <div class="form-floating mb-3" >
+                <select class="form-select" id="ativo" formControlName="ativo">
+                  <option [ngValue]="true">Ativo</option>
+                  <option [ngValue]="false">Inativo</option>
+                </select>
+                <label for="ativo">Status</label>
+              </div>
+            </div>
+          </div>          
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="resetForm()">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>        
+      </form>
+    </div>
+  </div>
+</div>

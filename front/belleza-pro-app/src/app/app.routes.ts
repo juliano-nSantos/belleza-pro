@@ -19,6 +19,12 @@ export const routes: Routes = [
         .then(m=> m.UnidadesComponent)
    },
    {
+        path: 'clientes',
+        loadComponent: () =>
+            import('./features/clientes/clientes.component')
+        .then(m => m.ClientesComponent)
+   },
+   {
     path: '**',
     redirectTo: 'saloes'
    }

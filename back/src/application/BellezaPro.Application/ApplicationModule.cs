@@ -10,6 +10,7 @@ namespace BellezaPro.Application
         {
             services.AddScoped<ISalaoApplicationService, SalaoApplicationService>();
             services.AddScoped<IUnidadeApplicationService, UnidadeApplicationService>();
+            services.AddScoped<IClienteApplicationService, ClienteApplicationService>();
 
             return services;
         }

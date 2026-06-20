@@ -4,6 +4,8 @@ namespace BellezaPro.Domain.Entities
 {
     public class Cliente : BaseEntity
     {
+        public Cliente(){}
+
         public Cliente(string nome, string celular, string email, string cpf, DateTime dataNascimento, int salaoId, int? usuarioId, string? observacao)
         {
             Nome = nome;
@@ -16,14 +18,17 @@ namespace BellezaPro.Domain.Entities
             Observacao = observacao;
         }
 
-        public string Nome { get; private set; }
-        public string Celular { get; private set; }
-        public string Email { get; private set; }
-        public string Cpf { get; private set; }
-        public DateTime DataNascimento { get; private set; }
-        public int SalaoId { get; private set; }
-        public int? UsuarioId { get; private set; }
-        public string? Observacao { get; private set; }
+        public string Nome { get; set; }
+        public string Celular { get; set; }
+        public string Email { get; set; }
+        public string Cpf { get; set; }
+        public DateTime DataNascimento { get; set; }
+        public int SalaoId { get; set; }
+        public int? UsuarioId { get; set; }
+        public string? Observacao { get; set; }
+
+        public Salao Salao { get; set; }
+        public Usuario Usuario { get; set; }
 
         public void SetNome(string nome)
             => Nome = nome;

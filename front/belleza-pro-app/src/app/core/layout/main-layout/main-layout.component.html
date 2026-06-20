@@ -23,19 +23,19 @@
       <div class="position-sticky pt-3">
         <ul class="nav flex-column">
           <li class="nav-item">
-            <a class="nav-link active" routerLink="/saloes">
+            <a class="nav-link" routerLink="/saloes" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"> 
               <i class="bi bi-buildings"></i>
               Salões
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" routerLink="/unidades">
+            <a class="nav-link" routerLink="/unidades" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
               <i class="bi bi-building"></i>
               Unidades Salões
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" routerLink="/clientes">
+            <a class="nav-link" routerLink="/clientes" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
               <i class="bi bi-people"></i>
               Clientes
             </a>

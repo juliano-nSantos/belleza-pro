@@ -12,6 +12,8 @@ namespace BellezaPro.Infrastructure
         public static WebApplicationBuilder AddRepositories(this WebApplicationBuilder builder)
         {
             builder.Services.AddScoped<ISalaoRepository, SalaoRepository>();
+            builder.Services.AddScoped<IUnidadeRepository, UnidadeRepository>();
+            builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
 
             return builder;
         }

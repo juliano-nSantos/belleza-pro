@@ -77,8 +77,8 @@
           <div class="mb-3" *ngIf="editando">
             <label for="ativo" class="form-label">Status</label>
             <select class="form-select" formControlName="ativo">
-              <option [value]="true">Ativo</option>
-              <option [value]="false">Inativo</option>
+              <option [ngValue]="true">Ativo</option>
+              <option [ngValue]="false">Inativo</option>
             </select>
           </div>
         </div>
