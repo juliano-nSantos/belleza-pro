@@ -1,0 +1,52 @@
+<!--TOPBAR-->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+  <button class="btn btn-outline-light me-3 d-lg-none" (click)="toggleSidebar()">
+    <i class="bi bi-list"></i>    
+  </button>
+  <a class="navbar-brand fw-bold" href="#">
+    Belleza Pro
+  </a>
+  <div class="ms-auto dropdown">
+    <button class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown">Admin</button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li><a class="dropdown-item" href="#">Perfil</a></li>
+      <li><a class="dropdown-item text-danger" href="#">Sair</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!--Main-->
+<div class="container-fluid">
+  <div class="row">
+    <!--Sidebar-->
+    <nav [ngClass]="sidebarClass" class="col-lg-2 d-lg-block bg-light sidebar collapse vh-100 p-0">
+      <div class="position-sticky pt-3">
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link active" routerLink="/saloes">
+              <i class="bi bi-buildings"></i>
+              Salões
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/unidades">
+              <i class="bi bi-building"></i>
+              Unidades Salões
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/clientes">
+              <i class="bi bi-people"></i>
+              Clientes
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <!--Content-->
+    <main class="col-lg-10 ms-sm-auto px-md-4 py-4">
+      <router-outlet></router-outlet>
+      <app-spinner></app-spinner>
+    </main>
+  </div>
+</div>

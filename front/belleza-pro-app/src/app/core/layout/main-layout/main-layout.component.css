@@ -1,0 +1,26 @@
+.sidebar {
+    border-right: 1px solid #e5e5e5;
+    transition: all 0.3s ease;
+}
+
+.nav-link {
+    color: #333;
+    padding: 10px 20px;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.nav-link.active {
+    background-color: #0B1B3A;
+    color: #fff !important;
+    border-radius: 8px;
+}
+
+main {
+    background-color: #f4f6f9;
+    min-height: 100vh;
+}

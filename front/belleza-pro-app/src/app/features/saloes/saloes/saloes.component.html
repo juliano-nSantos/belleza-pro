@@ -1,0 +1,92 @@
+<div class="container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">Salões</h4>
+    <button class="btn btn-primary" data-bs-toggle="modal" (click)="abrirModal()">
+      <i class="bi bi-plus-circle"></i>
+        Novo Salão
+    </button>
+  </div>
+  <div class="card shadow-sm">
+    <div class="card-body table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>                        
+            <th>Nome Fantasia</th>
+            <th>CNPJ</th>
+            <th>Email</th>            
+            <th>Status</th> 
+            <th class="text-end">Ações</th> 
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let salao of saloes">
+            <td>{{salao.nomeFantasia}}</td>
+            <td>{{salao.cnpj}}</td>
+            <td>{{salao.email}}</td>
+            <td>
+              <span class="badge" [ngClass]="salao.ativo === true ? 'bg-success' : 'bg-secondary'">
+                {{salao.ativo === true ? 'Ativo' : 'Inativo'}}
+              </span>
+            </td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-warning me-2" data-bs-toggle="modal" (click)="editar(salao.id)">
+                <i class="bi bi-pencil-square"></i>
+                Editar
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="excluir(salao.id)">
+                <i class="bi bi-trash"></i>
+                Excluir
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="salaoModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form [formGroup]="salaoForm" (ngSubmit)="salvar()">
+        <div class="modal-header">
+          <h5 class="modal-title">{{ editando ? 'Editar Salão' : 'Novo Salão' }}</h5>
+          <button type="button" class="btn-close" (click)="resetForm()"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="nome" class="form-label">Nome</label>
+            <input type="text" class="form-control" formControlName="nome">
+          </div>
+          <div class="mb-3">
+            <label for="nomeFantasia" class="form-label">Nome Fantasia</label>
+            <input type="text" class="form-control" formControlName="nomeFantasia">
+          </div>
+          <div class="mb-3">
+            <label for="cnpj" class="form-label">CNPJ</label>
+            <input type="text" class="form-control" [mask]="Masks.CNPJ" mask="Masks.CNPJ" formControlName="cnpj">
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" formControlName="email">
+          </div>
+          <div class="mb-3">
+            <label for="telefone" class="form-label">Telefone</label>
+            <input type="text" class="form-control" [mask]="Masks.TELEFONE"  formControlName="telefone">
+          </div>
+          <div class="mb-3" *ngIf="editando">
+            <label for="ativo" class="form-label">Status</label>
+            <select class="form-select" formControlName="ativo">
+              <option [value]="true">Ativo</option>
+              <option [value]="false">Inativo</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="resetForm()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
